@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4338ca" />
+  <title>Cronos — Webnovels & Mangás</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --gold: #fbbf24;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --border: #cbd5e1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #18140f;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .sync-badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sync-badge.online {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.1s, opacity 0.15s, background-color 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-icon {
+      background: var(--surface-2);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      padding: 8px 12px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .work-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .work-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge-type {
+      background: rgba(99, 102, 241, 0.18);
+      color: #818cf8;
+    }
+
+    body.light .badge-type {
+      color: #4f46e5;
+    }
+
+    .badge-lendo {
+      background: rgba(16, 185, 129, 0.18);
+      color: #10b981;
+    }
+
+    .badge-concluido {
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+    }
+
+    body.light .badge-concluido {
+      color: #2563eb;
+    }
+
+    .badge-pausado {
+      background: rgba(245, 158, 11, 0.18);
+      color: #f59e0b;
+    }
+
+    .badge-fila {
+      background: rgba(148, 163, 184, 0.18);
+      color: #94a3b8;
+    }
+
+    .chapter-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chapter-info span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chapter-info strong {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .chapter-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-cap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      font-size: 0.95rem;
+    }
+
+    .btn-cap.plus {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .work-notes {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      word-break: break-word;
+    }
+
+    .work-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .work-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .link-btn {
+      text-decoration: none;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--primary);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 40;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon"><img src="data:image/png;base64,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" alt="Cronos" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9px; display: block;" /></div>
+      <div>
+        <h1>Cronos</h1>
+        <span id="syncStatusBadge" class="sync-badge">● Offline (Local)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-icon" id="btnSyncNow" title="Sincronizar Agora">🔄</button>
+      <button type="button" class="btn-icon" id="btnSettings" title="Sincronização & Backup">☁️</button>
+      <button type="button" class="btn-icon" id="btnTheme" title="Alternar Tema">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total de Obras</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lendo Agora</div>
+        <div class="stat-value" style="color: var(--success);" id="statLendo">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Já Li / Concluídos</div>
+        <div class="stat-value" style="color: #60a5fa;" id="statConcluido">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Capítulos Lidos</div>
+        <div class="stat-value" style="color: var(--primary);" id="statCaps">0</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Buscar por nome da obra, capítulo ou nota..." />
+        <select id="typeFilter" style="max-width: 150px;">
+          <option value="TODOS">Todos Tipos</option>
+          <option value="Webnovel">Webnovel</option>
+          <option value="Mangá">Mangá</option>
+          <option value="Manhwa">Manhwa</option>
+          <option value="Manhua">Manhua</option>
+        </select>
+      </div>
+      <div class="tabs" id="statusTabs">
+        <button type="button" class="tab active" data-status="TODOS">Todos</button>
+        <button type="button" class="tab" data-status="Lendo">📖 Lendo</button>
+        <button type="button" class="tab" data-status="Já Li">✅ Já Li</button>
+        <button type="button" class="tab" data-status="Pausado">⏸️ Pausado</button>
+        <button type="button" class="tab" data-status="Na Fila">🕒 Na Fila</button>
+      </div>
+    </section>
+
+    <section id="worksContainer" class="works-grid"></section>
+  </main>
+
+  <button type="button" class="fab" id="btnAddWork">➕ Nova Obra</button>
+
+  <div class="modal-backdrop" id="workModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Adicionar Obra</h2>
+        <button type="button" class="btn-icon" onclick="closeModal('workModal')">✕</button>
+      </div>
+      <form id="workForm">
+        <input type="hidden" id="workId" />
+        <div class="form-group">
+          <label for="workTitle">Nome da Obra *</label>
+          <input type="text" id="workTitle" required placeholder="Ex: 重生99从软件大亨到科技巨头 ou One Piece" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="workType">Tipo</label>
+            <select id="workType">
+              <option value="Webnovel">Webnovel</option>
+              <option value="Mangá">Mangá</option>
+              <option value="Manhwa">Manhwa</option>
+              <option value="Manhua">Manhua</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="workStatus">Status</label>
+            <select id="workStatus">
+              <option value="Lendo">Lendo</option>
+              <option value="Já Li">Já Li</option>
+              <option value="Pausado">Pausado</option>
+              <option value="Na Fila">Na Fila</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="workChapter">Capítulo Atual *</label>
+            <input type="number" id="workChapter" step="0.1" min="0" value="1" required />
+          </div>
+          <div class="form-group">
+            <label for="workTotalChapters">Total Capítulos (Opcional)</label>
+            <input type="number" id="workTotalChapters" step="1" min="0" placeholder="Ex: 500" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="workUrl">Link do Site / Leitura (Opcional)</label>
+          <input type="text" id="workUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="workNotes">Anotações / Protagonista / Onde parou</label>
+          <textarea id="workNotes" rows="2" placeholder="Ex: Protagonista, arco atual..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('workModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Obra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>☁️ Sincronização PC ↔ Android</h2>
+        <button type="button" class="btn-icon" onclick="closeModal('syncModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="syncUrlInput">URL do Web App (Google Apps Script)</label>
+        <input type="url" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <small style="color: var(--text-muted); display: block; margin-top: 6px;">
+          Cole a mesma URL no PC Windows e no Celular Android para sincronizar suas obras e capítulos do Cronos via Google Drive.
+        </small>
+      </div>
+      <div style="display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;">
+        <button type="button" class="btn-primary" id="btnSaveSyncUrl">Salvar e Sincronizar</button>
+        <button type="button" class="btn-secondary" id="btnPullCloud">Baixar da Nuvem</button>
+      </div>
+
+      <hr style="border-color: var(--border); margin: 16px 0;" />
+
+      <h3 style="font-size: 0.95rem; margin-bottom: 10px;">📦 Backup Manual (Arquivo JSON)</h3>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn-secondary" id="btnExportJson">⬇️ Exportar Backup</button>
+        <label class="btn-secondary" style="cursor: pointer; display: inline-flex; align-items: center;">
+          ⬆️ Importar Backup
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'cronos_data_v1';
+    const LEGACY_KEYS = ['leitorsync_data_v2', 'leitorsync_data_v1'];
+    const SYNC_URL_KEY = 'cronos_cloud_url';
+    const LEGACY_SYNC_URL_KEY = 'leitorsync_cloud_url';
+    const THEME_KEY = 'cronos_theme';
+
+    let state = {
+      items: [],
+      deleted: {},
+      updatedAt: 0
+    };
+
+    let isSyncing = false;
+    let currentStatusFilter = 'TODOS';
+    let currentTypeFilter = 'TODOS';
+    let searchQuery = '';
+
+    function normalizeState(rawObj) {
+      const items = Array.isArray(rawObj && rawObj.items) ? rawObj.items : [];
+      const deleted = (rawObj && rawObj.deleted && typeof rawObj.deleted === 'object') ? rawObj.deleted : {};
+      const updatedAt = Number(rawObj && rawObj.updatedAt) || 0;
+      const cleanItems = items
+        .filter(it => it && typeof it.id === 'string' && typeof it.title === 'string')
+        .map(it => ({
+          id: it.id,
+          title: it.title.trim(),
+          type: ['Webnovel', 'Mangá', 'Manhwa', 'Manhua'].includes(it.type) ? it.type : 'Webnovel',
+          status: ['Lendo', 'Já Li', 'Pausado', 'Na Fila'].includes(it.status) ? it.status : 'Lendo',
+          chapter: Math.max(0, Number(it.chapter) || 0),
+          totalChapters: it.totalChapters ? Math.max(0, parseInt(it.totalChapters, 10) || 0) : null,
+          url: sanitizeUrl(it.url || ''),
+          notes: typeof it.notes === 'string' ? it.notes : '',
+          updatedAt: Number(it.updatedAt) || Date.now()
+        }));
+      return { items: cleanItems, deleted, updatedAt };
+    }
+
+    function sanitizeUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '';
+      if (/^javascript:/i.test(trimmed) || /^data:/i.test(trimmed)) return '';
+      if (!/^https?:\/\//i.test(trimmed)) {
+        return 'https://' + trimmed;
+      }
+      return trimmed;
+    }
+
+    function init() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem('leitorsync_theme');
+      if (savedTheme === 'light') document.body.classList.add('light');
+
+      let raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        for (const k of LEGACY_KEYS) {
+          raw = localStorage.getItem(k);
+          if (raw) break;
+        }
+      }
+      if (raw) {
+        try {
+          state = normalizeState(JSON.parse(raw));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          state = { items: [], deleted: {}, updatedAt: 0 };
+        }
+      }
+
+      const savedUrl = localStorage.getItem(SYNC_URL_KEY) || localStorage.getItem(LEGACY_SYNC_URL_KEY) || '';
+      if (savedUrl && !localStorage.getItem(SYNC_URL_KEY)) {
+        localStorage.setItem(SYNC_URL_KEY, savedUrl);
+      }
+      document.getElementById('syncUrlInput').value = savedUrl;
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', ev => {
+          if (ev.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      render();
+      if (savedUrl) {
+        syncWithCloud({ forcePull: false, notify: false });
+      }
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function saveLocal(pushToCloud = true) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+      if (pushToCloud && localStorage.getItem(SYNC_URL_KEY)) {
+        pushCloudData(false);
+      }
+    }
+
+    function mergeStates(localState, cloudState) {
+      const mergedDeleted = Object.assign({}, cloudState.deleted || {}, localState.deleted || {});
+      const map = new Map();
+
+      for (const item of (cloudState.items || [])) {
+        if (!mergedDeleted[item.id] || mergedDeleted[item.id] < item.updatedAt) {
+          map.set(item.id, Object.assign({}, item));
+        }
+      }
+
+      for (const item of (localState.items || [])) {
+        if (mergedDeleted[item.id] && mergedDeleted[item.id] >= item.updatedAt) {
+          map.delete(item.id);
+          continue;
+        }
+        const existing = map.get(item.id);
+        if (!existing || (item.updatedAt || 0) >= (existing.updatedAt || 0)) {
+          map.set(item.id, Object.assign({}, item));
+        }
+      }
+
+      const items = Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const updatedAt = Math.max(localState.updatedAt || 0, cloudState.updatedAt || 0, Date.now());
+      return { items, deleted: mergedDeleted, updatedAt };
+    }
+
+    async function pushCloudData(notifyOnError = false) {
+      const url = localStorage.getItem(SYNC_URL_KEY);
+      if (!url) return false;
+      updateSyncBadge('Sincronizando...', false);
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(state)
+        });
+        updateSyncBadge('Sincronizado na Nuvem', true);
+        return true;
+      } catch (err) {
+        updateSyncBadge('Erro ao sincronizar', false);
+        if (notifyOnError) showToast('Falha ao enviar dados para a nuvem.');
+        return false;
+      }
+    }
+
+    async function syncWithCloud({ forcePull = false, notify = true } = {}) {
+      const url = localStorage.getItem(SYNC_URL_KEY);
+      if (!url) {
+        if (notify) showToast('Configure a URL da nuvem no ícone ☁️ primeiro.');
+        return;
+      }
+      if (isSyncing) return;
+      isSyncing = true;
+      updateSyncBadge('Sincronizando...', false);
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rawCloud = await res.json();
+        const cloudState = normalizeState(rawCloud);
+
+        if (forcePull) {
+          state = cloudState;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          render();
+          updateSyncBadge('Sincronizado na Nuvem', true);
+          if (notify) showToast('Dados baixados da nuvem!');
+        } else {
+          const merged = mergeStates(state, cloudState);
+          const changedLocal = JSON.stringify(merged.items) !== JSON.stringify(state.items);
+          const changedCloud = JSON.stringify(merged.items) !== JSON.stringify(cloudState.items) ||
+                               JSON.stringify(merged.deleted) !== JSON.stringify(cloudState.deleted);
+          state = merged;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          render();
+          if (changedCloud) {
+            await pushCloudData(notify);
+          } else {
+            updateSyncBadge('Sincronizado na Nuvem', true);
+          }
+          if (notify) {
+            showToast(changedLocal ? 'Dados mesclados e atualizados!' : 'Tudo já está sincronizado!');
+          }
+        }
+      } catch (err) {
+        updateSyncBadge('Falha na conexão', false);
+        if (notify) showToast('Erro ao conectar com Google Drive.');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function updateSyncBadge(text, isOnline) {
+      const badge = document.getElementById('syncStatusBadge');
+      badge.textContent = '● ' + text;
+      badge.className = 'sync-badge' + (isOnline ? ' online' : '');
+    }
+
+    function formatChapterNumber(val) {
+      const num = Number(val) || 0;
+      return Number.isInteger(num) ? String(num) : String(Math.round(num * 10) / 10);
+    }
+
+    function render() {
+      const total = state.items.length;
+      const lendo = state.items.filter(i => i.status === 'Lendo').length;
+      const concluido = state.items.filter(i => i.status === 'Já Li').length;
+      const totalCaps = state.items.reduce((acc, i) => acc + (Number(i.chapter) || 0), 0);
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statLendo').textContent = lendo;
+      document.getElementById('statConcluido').textContent = concluido;
+      document.getElementById('statCaps').textContent = formatChapterNumber(Math.floor(totalCaps));
+
+      const filtered = state.items
+        .filter(item => {
+          const matchStatus = currentStatusFilter === 'TODOS' || item.status === currentStatusFilter;
+          const matchType = currentTypeFilter === 'TODOS' || item.type === currentTypeFilter;
+          const q = searchQuery.trim().toLowerCase();
+          const matchSearch =
+            !q ||
+            item.title.toLowerCase().includes(q) ||
+            (item.notes && item.notes.toLowerCase().includes(q)) ||
+            String(item.chapter).includes(q);
+          return matchStatus && matchType && matchSearch;
+        })
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      const container = document.getElementById('worksContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Nenhuma obra encontrada</p>
+            <p style="font-size: 0.88rem;">Clique em <strong>"➕ Nova Obra"</strong> para registrar suas webnovels e mangás.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(item => {
+          const statusClass =
+            item.status === 'Lendo'
+              ? 'badge-lendo'
+              : item.status === 'Já Li'
+              ? 'badge-concluido'
+              : item.status === 'Pausado'
+              ? 'badge-pausado'
+              : 'badge-fila';
+
+          const capStr = formatChapterNumber(item.chapter);
+          const capDisplay = item.totalChapters
+            ? `Cap. ${capStr} / ${item.totalChapters}`
+            : `Capítulo ${capStr}`;
+
+          const dateStr = item.updatedAt
+            ? new Date(item.updatedAt).toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+              })
+            : '';
+
+          const safeUrl = sanitizeUrl(item.url);
+
+          return `
+            <article class="work-card">
+              <div>
+                <div class="work-header">
+                  <h3 class="work-title">${escapeHtml(item.title)}</h3>
+                </div>
+                <div class="badges">
+                  <span class="badge badge-type">${escapeHtml(item.type)}</span>
+                  <span class="badge ${statusClass}">${escapeHtml(item.status)}</span>
+                </div>
+              </div>
+
+              <div class="chapter-box">
+                <div class="chapter-info">
+                  <span>Progresso atual</span>
+                  <strong>${escapeHtml(capDisplay)}</strong>
+                </div>
+                <div class="chapter-btns">
+                  <button type="button" class="btn-cap" onclick="changeChapter('${item.id}', -1)" title="Voltar 1 capítulo">-1</button>
+                  <button type="button" class="btn-cap plus" onclick="changeChapter('${item.id}', 1)" title="Avançar 1 capítulo">+1 Cap</button>
+                </div>
+              </div>
+
+              ${item.notes ? `<div class="work-notes">📝 ${escapeHtml(item.notes)}</div>` : ''}
+
+              <div class="work-footer">
+                <span>${dateStr ? 'Atualizado: ' + dateStr : ''}</span>
+                <div class="work-actions">
+                  ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="link-btn">Ler ↗</a>` : ''}
+                  <button type="button" class="btn-secondary" style="padding: 6px 10px; font-size: 0.8rem;" onclick="editWork('${item.id}')">Editar</button>
+                  <button type="button" class="btn-danger" style="padding: 6px 10px; font-size: 0.8rem;" onclick="deleteWork('${item.id}')">🗑️</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function changeChapter(id, delta) {
+      const idx = state.items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const item = state.items[idx];
+      const current = Number(item.chapter) || 0;
+      const next = Math.max(0, Math.round((current + delta) * 10) / 10);
+      item.chapter = next;
+      item.updatedAt = Date.now();
+
+      if (item.totalChapters && item.totalChapters > 0) {
+        if (next >= item.totalChapters) {
+          item.status = 'Já Li';
+        } else if (next < item.totalChapters && item.status === 'Já Li') {
+          item.status = 'Lendo';
+        }
+      }
+
+      saveLocal(true);
+      showToast(`${item.title}: Cap. ${formatChapterNumber(next)}`);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.getElementById('btnAddWork').addEventListener('click', () => {
+      document.getElementById('modalTitle').textContent = 'Adicionar Obra';
+      document.getElementById('workForm').reset();
+      document.getElementById('workId').value = '';
+      document.getElementById('workChapter').value = '1';
+      openModal('workModal');
+    });
+
+    function editWork(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = 'Editar Obra';
+      document.getElementById('workId').value = item.id;
+      document.getElementById('workTitle').value = item.title;
+      document.getElementById('workType').value = item.type;
+      document.getElementById('workStatus').value = item.status;
+      document.getElementById('workChapter').value = item.chapter;
+      document.getElementById('workTotalChapters').value = item.totalChapters || '';
+      document.getElementById('workUrl').value = item.url || '';
+      document.getElementById('workNotes').value = item.notes || '';
+      openModal('workModal');
+    }
+
+    function deleteWork(id) {
+      if (!confirm('Tem certeza que deseja excluir esta obra?')) return;
+      state.items = state.items.filter(i => i.id !== id);
+      state.deleted[id] = Date.now();
+      saveLocal(true);
+      showToast('Obra removida.');
+    }
+
+    document.getElementById('workForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('workId').value;
+      const title = document.getElementById('workTitle').value.trim();
+      if (!title) return;
+      const type = document.getElementById('workType').value;
+      let status = document.getElementById('workStatus').value;
+      let chapter = Math.max(0, Number(document.getElementById('workChapter').value) || 0);
+      const totalRaw = document.getElementById('workTotalChapters').value;
+      const totalChapters = totalRaw !== '' ? Math.max(0, parseInt(totalRaw, 10) || 0) : null;
+      const url = sanitizeUrl(document.getElementById('workUrl').value);
+      const notes = document.getElementById('workNotes').value.trim();
+
+      if (status === 'Já Li' && totalChapters && chapter < totalChapters) {
+        chapter = totalChapters;
+      } else if (totalChapters && chapter >= totalChapters && status === 'Lendo') {
+        status = 'Já Li';
+      }
+
+      const now = Date.now();
+      if (id) {
+        const idx = state.items.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          state.items[idx] = Object.assign({}, state.items[idx], {
+            title,
+            type,
+            status,
+            chapter,
+            totalChapters,
+            url,
+            notes,
+            updatedAt: now
+          });
+        }
+      } else {
+        state.items.unshift({
+          id: 'obra_' + now + '_' + Math.random().toString(36).slice(2, 7),
+          title,
+          type,
+          status,
+          chapter,
+          totalChapters,
+          url,
+          notes,
+          updatedAt: now
+        });
+      }
+
+      saveLocal(true);
+      closeModal('workModal');
+      showToast('Obra salva com sucesso!');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById('typeFilter').addEventListener('change', e => {
+      currentTypeFilter = e.target.value;
+      render();
+    });
+
+    document.querySelectorAll('#statusTabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#statusTabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentStatusFilter = btn.dataset.status;
+        render();
+      });
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      localStorage.setItem(THEME_KEY, document.body.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    document.getElementById('btnSettings').addEventListener('click', () => {
+      document.getElementById('syncUrlInput').value = localStorage.getItem(SYNC_URL_KEY) || '';
+      openModal('syncModal');
+    });
+    document.getElementById('btnSyncNow').addEventListener('click', () => syncWithCloud({ forcePull: false, notify: true }));
+
+    document.getElementById('btnSaveSyncUrl').addEventListener('click', async () => {
+      const url = document.getElementById('syncUrlInput').value.trim();
+      localStorage.setItem(SYNC_URL_KEY, url);
+      if (url) {
+        closeModal('syncModal');
+        await syncWithCloud({ forcePull: false, notify: true });
+      } else {
+        updateSyncBadge('Offline (Local)', false);
+        showToast('URL removida.');
+      }
+    });
+
+    document.getElementById('btnPullCloud').addEventListener('click', async () => {
+      await syncWithCloud({ forcePull: true, notify: true });
+      closeModal('syncModal');
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const urlObj = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = urlObj;
+      a.download = `cronos_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(urlObj), 1000);
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.items)) {
+            state = normalizeState(parsed);
+            saveLocal(true);
+            showToast('Backup restaurado com sucesso!');
+            closeModal('syncModal');
+          } else {
+            showToast('Arquivo de backup inválido.');
+          }
+        } catch {
+          showToast('Erro ao ler arquivo JSON.');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    init();
+  </script>
+</body>
+</html>

@@ -6,11 +6,9 @@
 3. **No Celular Android:** Abra o mesmo link no Chrome e toque em **Adicionar à tela inicial / Instalar aplicativo** (ou gere o APK pelo PWABuilder).
 
 ## Como ativar a sincronização automática entre PC e Celular
-1. Acesse [script.google.com](https://script.google.com) com sua conta Google e crie um **Novo projeto**.
-2. Apague o conteúdo inicial e cole todo o código do arquivo `Codigo_Google_Apps_Script.gs` que está dentro desta pasta.
+1. Acesse https://script.google.com com sua conta Google e crie um **Novo projeto**.
+2. Apague o conteúdo inicial e cole todo o código do arquivo `Codigo_Google_Apps_Script.gs`.
 3. Clique em **Implantar > Nova implantação > Tipo: App da Web**.
-4. Configure:
-   - **Executar como:** Eu
-   - **Quem pode acessar:** Qualquer pessoa
+4. Configure **Executar como: Eu** e **Quem pode acessar: Qualquer pessoa**.
 5. Clique em **Implantar**, autorize o acesso ao Google Drive e copie a **URL do App da Web** gerada.
 6. Abra o **Cronos** no PC e no Android, toque no ícone **☁️** no topo e cole essa mesma URL nos dois aparelhos.
